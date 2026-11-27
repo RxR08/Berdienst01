@@ -1,0 +1,2450 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2908
+\cocoatextscaling1\cocoaplatform1{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fmodern\fcharset0 Courier;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 \
+\
+
+\f1\fs28 <!DOCTYPE html>
+\f0\fs24 \
+\
+
+\f1\fs28 <html lang="de">
+\f0\fs24 \
+\
+
+\f1\fs28 <head>
+\f0\fs24 \
+\
+
+\f1\fs28 <meta charset="UTF-8">
+\f0\fs24 \
+\
+
+\f1\fs28 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+\f0\fs24 \
+\
+
+\f1\fs28 <meta name="theme-color" content="#101522">
+\f0\fs24 \
+\
+
+\f1\fs28 <meta name="apple-mobile-web-app-capable" content="yes">
+\f0\fs24 \
+\
+
+\f1\fs28 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+\f0\fs24 \
+\
+
+\f1\fs28 <meta name="apple-mobile-web-app-title" content="Verdienstz\'e4hler">
+\f0\fs24 \
+\
+
+\f1\fs28 <title>Verdienstz\'e4hler</title>
+\f0\fs24 \
+\
+
+\f1\fs28 <style>
+\f0\fs24 \
+\
+
+\f1\fs28 :root \{
+\f0\fs24 \
+\
+
+\f1\fs28   color-scheme: dark;
+\f0\fs24 \
+\
+
+\f1\fs28   --bg: #101522;
+\f0\fs24 \
+\
+
+\f1\fs28   --panel: #1a2233;
+\f0\fs24 \
+\
+
+\f1\fs28   --text: #f5f7fb;
+\f0\fs24 \
+\
+
+\f1\fs28   --muted: #aab5c8;
+\f0\fs24 \
+\
+
+\f1\fs28   --accent: #70e1b5;
+\f0\fs24 \
+\
+
+\f1\fs28   --line: #334058;
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 * \{
+\f0\fs24 \
+\
+
+\f1\fs28   box-sizing: border-box;
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 html \{
+\f0\fs24 \
+\
+
+\f1\fs28   min-height: 100%;
+\f0\fs24 \
+\
+
+\f1\fs28   background: var(--bg);
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 body \{
+\f0\fs24 \
+\
+
+\f1\fs28   margin: 0;
+\f0\fs24 \
+\
+
+\f1\fs28   min-height: 100svh;
+\f0\fs24 \
+\
+
+\f1\fs28   padding:
+\f0\fs24 \
+\
+
+\f1\fs28     max(18px, env(safe-area-inset-top))
+\f0\fs24 \
+\
+
+\f1\fs28     16px
+\f0\fs24 \
+\
+
+\f1\fs28     max(24px, env(safe-area-inset-bottom));
+\f0\fs24 \
+\
+
+\f1\fs28   background: radial-gradient(
+\f0\fs24 \
+\
+
+\f1\fs28     ellipse at 50% 0%,
+\f0\fs24 \
+\
+
+\f1\fs28     #24334d 0%,
+\f0\fs24 \
+\
+
+\f1\fs28     var(--bg) 55%
+\f0\fs24 \
+\
+
+\f1\fs28   );
+\f0\fs24 \
+\
+
+\f1\fs28   color: var(--text);
+\f0\fs24 \
+\
+
+\f1\fs28   font-family: -apple-system, BlinkMacSystemFont,
+\f0\fs24 \
+\
+
+\f1\fs28     "SF Pro Display", "Segoe UI", sans-serif;
+\f0\fs24 \
+\
+
+\f1\fs28   -webkit-font-smoothing: antialiased;
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 .app \{
+\f0\fs24 \
+\
+
+\f1\fs28   width: min(100%, 520px);
+\f0\fs24 \
+\
+
+\f1\fs28   margin: 0 auto;
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 header \{
+\f0\fs24 \
+\
+
+\f1\fs28   text-align: center;
+\f0\fs24 \
+\
+
+\f1\fs28   padding: 14px 0 22px;
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 .eyebrow \{
+\f0\fs24 \
+\
+
+\f1\fs28   color: var(--accent);
+\f0\fs24 \
+\
+
+\f1\fs28   text-transform: uppercase;
+\f0\fs24 \
+\
+
+\f1\fs28   letter-spacing: .16em;
+\f0\fs24 \
+\
+
+\f1\fs28   font-size: 11px;
+\f0\fs24 \
+\
+
+\f1\fs28   font-weight: 800;
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 h1 \{
+\f0\fs24 \
+\
+
+\f1\fs28   margin: 8px 0 5px;
+\f0\fs24 \
+\
+
+\f1\fs28   font-size: clamp(26px, 7vw, 34px);
+\f0\fs24 \
+\
+
+\f1\fs28   letter-spacing: -.04em;
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 .sub \{
+\f0\fs24 \
+\
+
+\f1\fs28   margin: 0;
+\f0\fs24 \
+\
+
+\f1\fs28   color: var(--muted);
+\f0\fs24 \
+\
+
+\f1\fs28   font-size: 14px;
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 .display \{
+\f0\fs24 \
+\
+
+\f1\fs28   background: linear-gradient(145deg, #202c42, #182133);
+\f0\fs24 \
+\
+
+\f1\fs28   border: 1px solid #3a4964;
+\f0\fs24 \
+\
+
+\f1\fs28   border-radius: 26px;
+\f0\fs24 \
+\
+
+\f1\fs28   padding: 26px 16px 22px;
+\f0\fs24 \
+\
+
+\f1\fs28   text-align: center;
+\f0\fs24 \
+\
+
+\f1\fs28   box-shadow: 0 18px 55px #0005;
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 .display-label \{
+\f0\fs24 \
+\
+
+\f1\fs28   color: var(--muted);
+\f0\fs24 \
+\
+
+\f1\fs28   font-size: 13px;
+\f0\fs24 \
+\
+
+\f1\fs28   font-weight: 600;
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 #amount \{
+\f0\fs24 \
+\
+
+\f1\fs28   margin: 12px 0 7px;
+\f0\fs24 \
+\
+
+\f1\fs28   color: var(--accent);
+\f0\fs24 \
+\
+
+\f1\fs28   font-weight: 800;
+\f0\fs24 \
+\
+
+\f1\fs28   font-variant-numeric: tabular-nums;
+\f0\fs24 \
+\
+
+\f1\fs28   letter-spacing: -.065em;
+\f0\fs24 \
+\
+
+\f1\fs28   font-size: clamp(42px, 12vw, 66px);
+\f0\fs24 \
+\
+
+\f1\fs28   line-height: 1.08;
+\f0\fs24 \
+\
+
+\f1\fs28   white-space: nowrap;
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 #rate \{
+\f0\fs24 \
+\
+
+\f1\fs28   color: var(--muted);
+\f0\fs24 \
+\
+
+\f1\fs28   font-size: 13px;
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 .controls \{
+\f0\fs24 \
+\
+
+\f1\fs28   display: grid;
+\f0\fs24 \
+\
+
+\f1\fs28   grid-template-columns: 1fr 1fr;
+\f0\fs24 \
+\
+
+\f1\fs28   gap: 12px;
+\f0\fs24 \
+\
+
+\f1\fs28   margin: 18px 0;
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 button \{
+\f0\fs24 \
+\
+
+\f1\fs28   min-height: 56px;
+\f0\fs24 \
+\
+
+\f1\fs28   border: 0;
+\f0\fs24 \
+\
+
+\f1\fs28   border-radius: 16px;
+\f0\fs24 \
+\
+
+\f1\fs28   font: inherit;
+\f0\fs24 \
+\
+
+\f1\fs28   font-size: 16px;
+\f0\fs24 \
+\
+
+\f1\fs28   font-weight: 800;
+\f0\fs24 \
+\
+
+\f1\fs28   cursor: pointer;
+\f0\fs24 \
+\
+
+\f1\fs28   touch-action: manipulation;
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 button:disabled \{
+\f0\fs24 \
+\
+
+\f1\fs28   opacity: .42;
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 #start \{
+\f0\fs24 \
+\
+
+\f1\fs28   background: var(--accent);
+\f0\fs24 \
+\
+
+\f1\fs28   color: #09251e;
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 #reset \{
+\f0\fs24 \
+\
+
+\f1\fs28   background: #202b40;
+\f0\fs24 \
+\
+
+\f1\fs28   color: var(--text);
+\f0\fs24 \
+\
+
+\f1\fs28   border: 1px solid var(--line);
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 .settings \{
+\f0\fs24 \
+\
+
+\f1\fs28   background: #171f2f;
+\f0\fs24 \
+\
+
+\f1\fs28   border: 1px solid var(--line);
+\f0\fs24 \
+\
+
+\f1\fs28   border-radius: 22px;
+\f0\fs24 \
+\
+
+\f1\fs28   padding: 19px;
+\f0\fs24 \
+\
+
+\f1\fs28   display: grid;
+\f0\fs24 \
+\
+
+\f1\fs28   gap: 16px;
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 .section-title \{
+\f0\fs24 \
+\
+
+\f1\fs28   margin: 0;
+\f0\fs24 \
+\
+
+\f1\fs28   font-size: 15px;
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 .field \{
+\f0\fs24 \
+\
+
+\f1\fs28   display: grid;
+\f0\fs24 \
+\
+
+\f1\fs28   gap: 7px;
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 label \{
+\f0\fs24 \
+\
+
+\f1\fs28   color: var(--muted);
+\f0\fs24 \
+\
+
+\f1\fs28   font-size: 13px;
+\f0\fs24 \
+\
+
+\f1\fs28   font-weight: 650;
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 input, select \{
+\f0\fs24 \
+\
+
+\f1\fs28   width: 100%;
+\f0\fs24 \
+\
+
+\f1\fs28   min-height: 52px;
+\f0\fs24 \
+\
+
+\f1\fs28   border-radius: 13px;
+\f0\fs24 \
+\
+
+\f1\fs28   border: 1px solid #40506b;
+\f0\fs24 \
+\
+
+\f1\fs28   background: #222d41;
+\f0\fs24 \
+\
+
+\f1\fs28   color: var(--text);
+\f0\fs24 \
+\
+
+\f1\fs28   padding: 0 14px;
+\f0\fs24 \
+\
+
+\f1\fs28   font: inherit;
+\f0\fs24 \
+\
+
+\f1\fs28   font-size: 16px;
+\f0\fs24 \
+\
+
+\f1\fs28   outline: none;
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 input:focus, select:focus \{
+\f0\fs24 \
+\
+
+\f1\fs28   border-color: var(--accent);
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 .stats \{
+\f0\fs24 \
+\
+
+\f1\fs28   display: grid;
+\f0\fs24 \
+\
+
+\f1\fs28   grid-template-columns: 1fr 1fr;
+\f0\fs24 \
+\
+
+\f1\fs28   gap: 10px;
+\f0\fs24 \
+\
+
+\f1\fs28   margin-top: 14px;
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 .stat \{
+\f0\fs24 \
+\
+
+\f1\fs28   background: var(--panel);
+\f0\fs24 \
+\
+
+\f1\fs28   border: 1px solid var(--line);
+\f0\fs24 \
+\
+
+\f1\fs28   border-radius: 16px;
+\f0\fs24 \
+\
+
+\f1\fs28   padding: 14px;
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 .stat .k \{
+\f0\fs24 \
+\
+
+\f1\fs28   color: var(--muted);
+\f0\fs24 \
+\
+
+\f1\fs28   font-size: 11px;
+\f0\fs24 \
+\
+
+\f1\fs28   line-height: 1.35;
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 .stat .v \{
+\f0\fs24 \
+\
+
+\f1\fs28   margin-top: 6px;
+\f0\fs24 \
+\
+
+\f1\fs28   font-size: 20px;
+\f0\fs24 \
+\
+
+\f1\fs28   font-weight: 750;
+\f0\fs24 \
+\
+
+\f1\fs28   font-variant-numeric: tabular-nums;
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 .note \{
+\f0\fs24 \
+\
+
+\f1\fs28   margin: 15px 3px 0;
+\f0\fs24 \
+\
+
+\f1\fs28   color: var(--muted);
+\f0\fs24 \
+\
+
+\f1\fs28   font-size: 11px;
+\f0\fs24 \
+\
+
+\f1\fs28   line-height: 1.55;
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 #message \{
+\f0\fs24 \
+\
+
+\f1\fs28   min-height: 18px;
+\f0\fs24 \
+\
+
+\f1\fs28   margin: 10px 2px 0;
+\f0\fs24 \
+\
+
+\f1\fs28   color: #ff8e8e;
+\f0\fs24 \
+\
+
+\f1\fs28   font-size: 12px;
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 @media (max-width: 360px) \{
+\f0\fs24 \
+\
+
+\f1\fs28   body \{
+\f0\fs24 \
+\
+
+\f1\fs28     padding-left: 12px;
+\f0\fs24 \
+\
+
+\f1\fs28     padding-right: 12px;
+\f0\fs24 \
+\
+
+\f1\fs28   \}
+\f0\fs24 \
+\
+
+\f1\fs28   .settings \{
+\f0\fs24 \
+\
+
+\f1\fs28     padding: 15px;
+\f0\fs24 \
+\
+
+\f1\fs28   \}
+\f0\fs24 \
+\
+
+\f1\fs28   .controls \{
+\f0\fs24 \
+\
+
+\f1\fs28     gap: 9px;
+\f0\fs24 \
+\
+
+\f1\fs28   \}
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 </style>
+\f0\fs24 \
+\
+
+\f1\fs28 </head>
+\f0\fs24 \
+\
+
+\f1\fs28 <body>
+\f0\fs24 \
+\
+
+\f1\fs28 <main class="app">
+\f0\fs24 \
+\
+
+\f1\fs28 <header>
+\f0\fs24 \
+\
+
+\f1\fs28   <div class="eyebrow">
+\f0\fs24 \
+\
+
+\f1\fs28     Dein pers\'f6nlicher Live-Z\'e4hler
+\f0\fs24 \
+\
+
+\f1\fs28   </div>
+\f0\fs24 \
+\
+
+\f1\fs28   <h1>Verdienstz\'e4hler</h1>
+\f0\fs24 \
+\
+
+\f1\fs28   <p class="sub" id="monthLabel">
+\f0\fs24 \
+\
+
+\f1\fs28     Dein Verdienst \'96 live berechnet
+\f0\fs24 \
+\
+
+\f1\fs28   </p>
+\f0\fs24 \
+\
+
+\f1\fs28 </header>
+\f0\fs24 \
+\
+
+\f1\fs28 <section class="display" aria-live="polite">
+\f0\fs24 \
+\
+
+\f1\fs28   <div class="display-label">
+\f0\fs24 \
+\
+
+\f1\fs28     Seit dem Start verdient
+\f0\fs24 \
+\
+
+\f1\fs28   </div>
+\f0\fs24 \
+\
+
+\f1\fs28   <div id="amount">0,00 \'80</div>
+\f0\fs24 \
+\
+
+\f1\fs28   <div id="rate">
+\f0\fs24 \
+\
+
+\f1\fs28     Bereit zum Start
+\f0\fs24 \
+\
+
+\f1\fs28   </div>
+\f0\fs24 \
+\
+
+\f1\fs28 </section>
+\f0\fs24 \
+\
+
+\f1\fs28 <div class="controls">
+\f0\fs24 \
+\
+
+\f1\fs28   <button id="start" type="button">
+\f0\fs24 \
+\
+
+\f1\fs28     \uc0\u9654  START
+\f0\fs24 \
+\
+
+\f1\fs28   </button>
+\f0\fs24 \
+\
+
+\f1\fs28   <button id="reset" type="button">
+\f0\fs24 \
+\
+
+\f1\fs28     \uc0\u8634  ZUR\'dcCKSETZEN
+\f0\fs24 \
+\
+
+\f1\fs28   </button>
+\f0\fs24 \
+\
+
+\f1\fs28 </div>
+\f0\fs24 \
+\
+
+\f1\fs28 <section class="settings">
+\f0\fs24 \
+\
+
+\f1\fs28   <h2 class="section-title">
+\f0\fs24 \
+\
+
+\f1\fs28     Deine Angaben
+\f0\fs24 \
+\
+
+\f1\fs28   </h2>
+\f0\fs24 \
+\
+
+\f1\fs28   <div class="field">
+\f0\fs24 \
+\
+
+\f1\fs28     <label for="salary">
+\f0\fs24 \
+\
+
+\f1\fs28       Monatsgehalt in Euro
+\f0\fs24 \
+\
+
+\f1\fs28     </label>
+\f0\fs24 \
+\
+
+\f1\fs28     <input
+\f0\fs24 \
+\
+
+\f1\fs28       id="salary"
+\f0\fs24 \
+\
+
+\f1\fs28       type="number"
+\f0\fs24 \
+\
+
+\f1\fs28       inputmode="decimal"
+\f0\fs24 \
+\
+
+\f1\fs28       min="0.01"
+\f0\fs24 \
+\
+
+\f1\fs28       step="0.01"
+\f0\fs24 \
+\
+
+\f1\fs28       placeholder="z. B. 3000"
+\f0\fs24 \
+\
+
+\f1\fs28     >
+\f0\fs24 \
+\
+
+\f1\fs28   </div>
+\f0\fs24 \
+\
+
+\f1\fs28   <div class="field">
+\f0\fs24 \
+\
+
+\f1\fs28     <label for="state">
+\f0\fs24 \
+\
+
+\f1\fs28       Bundesland
+\f0\fs24 \
+\
+
+\f1\fs28     </label>
+\f0\fs24 \
+\
+
+\f1\fs28     <select id="state">
+\f0\fs24 \
+\
+
+\f1\fs28       <option value="BW">Baden-W\'fcrttemberg</option>
+\f0\fs24 \
+\
+
+\f1\fs28       <option value="BY">Bayern</option>
+\f0\fs24 \
+\
+
+\f1\fs28       <option value="BE">Berlin</option>
+\f0\fs24 \
+\
+
+\f1\fs28       <option value="BB">Brandenburg</option>
+\f0\fs24 \
+\
+
+\f1\fs28       <option value="HB">Bremen</option>
+\f0\fs24 \
+\
+
+\f1\fs28       <option value="HH">Hamburg</option>
+\f0\fs24 \
+\
+
+\f1\fs28       <option value="HE">Hessen</option>
+\f0\fs24 \
+\
+
+\f1\fs28       <option value="MV">Mecklenburg-Vorpommern</option>
+\f0\fs24 \
+\
+
+\f1\fs28       <option value="NI">Niedersachsen</option>
+\f0\fs24 \
+\
+
+\f1\fs28       <option value="NW">Nordrhein-Westfalen</option>
+\f0\fs24 \
+\
+
+\f1\fs28       <option value="RP">Rheinland-Pfalz</option>
+\f0\fs24 \
+\
+
+\f1\fs28       <option value="SL">Saarland</option>
+\f0\fs24 \
+\
+
+\f1\fs28       <option value="SN" selected>Sachsen</option>
+\f0\fs24 \
+\
+
+\f1\fs28       <option value="ST">Sachsen-Anhalt</option>
+\f0\fs24 \
+\
+
+\f1\fs28       <option value="SH">Schleswig-Holstein</option>
+\f0\fs24 \
+\
+
+\f1\fs28       <option value="TH">Th\'fcringen</option>
+\f0\fs24 \
+\
+
+\f1\fs28     </select>
+\f0\fs24 \
+\
+
+\f1\fs28   </div>
+\f0\fs24 \
+\
+
+\f1\fs28   <div class="field">
+\f0\fs24 \
+\
+
+\f1\fs28     <label for="hours">
+\f0\fs24 \
+\
+
+\f1\fs28       Arbeitsstunden pro Arbeitstag
+\f0\fs24 \
+\
+
+\f1\fs28     </label>
+\f0\fs24 \
+\
+
+\f1\fs28     <select id="hours">
+\f0\fs24 \
+\
+
+\f1\fs28       <option value="4">4 Stunden</option>
+\f0\fs24 \
+\
+
+\f1\fs28       <option value="5">5 Stunden</option>
+\f0\fs24 \
+\
+
+\f1\fs28       <option value="6">6 Stunden</option>
+\f0\fs24 \
+\
+
+\f1\fs28       <option value="7">7 Stunden</option>
+\f0\fs24 \
+\
+
+\f1\fs28       <option value="7.5">7,5 Stunden</option>
+\f0\fs24 \
+\
+
+\f1\fs28       <option value="8" selected>8 Stunden</option>
+\f0\fs24 \
+\
+
+\f1\fs28       <option value="8.5">8,5 Stunden</option>
+\f0\fs24 \
+\
+
+\f1\fs28       <option value="9">9 Stunden</option>
+\f0\fs24 \
+\
+
+\f1\fs28       <option value="10">10 Stunden</option>
+\f0\fs24 \
+\
+
+\f1\fs28       <option value="12">12 Stunden</option>
+\f0\fs24 \
+\
+
+\f1\fs28     </select>
+\f0\fs24 \
+\
+
+\f1\fs28   </div>
+\f0\fs24 \
+\
+
+\f1\fs28 </section>
+\f0\fs24 \
+\
+
+\f1\fs28 <section class="stats">
+\f0\fs24 \
+\
+
+\f1\fs28   <div class="stat">
+\f0\fs24 \
+\
+
+\f1\fs28     <div class="k">Arbeitstage im Monat</div>
+\f0\fs24 \
+\
+
+\f1\fs28     <div class="v" id="workdays">\'96</div>
+\f0\fs24 \
+\
+
+\f1\fs28   </div>
+\f0\fs24 \
+\
+
+\f1\fs28   <div class="stat">
+\f0\fs24 \
+\
+
+\f1\fs28     <div class="k">Monatliche Arbeitszeit</div>
+\f0\fs24 \
+\
+
+\f1\fs28     <div class="v" id="monthlyHours">\'96</div>
+\f0\fs24 \
+\
+
+\f1\fs28   </div>
+\f0\fs24 \
+\
+
+\f1\fs28   <div class="stat">
+\f0\fs24 \
+\
+
+\f1\fs28     <div class="k">Verdienst pro Stunde</div>
+\f0\fs24 \
+\
+
+\f1\fs28     <div class="v" id="hourly">\'96</div>
+\f0\fs24 \
+\
+
+\f1\fs28   </div>
+\f0\fs24 \
+\
+
+\f1\fs28   <div class="stat">
+\f0\fs24 \
+\
+
+\f1\fs28     <div class="k">Zeit pro verdientem Cent</div>
+\f0\fs24 \
+\
+
+\f1\fs28     <div class="v" id="centTime">\'96</div>
+\f0\fs24 \
+\
+
+\f1\fs28   </div>
+\f0\fs24 \
+\
+
+\f1\fs28 </section>
+\f0\fs24 \
+\
+
+\f1\fs28 <p id="message" role="status"></p>
+\f0\fs24 \
+\
+
+\f1\fs28 <p class="note">
+\f0\fs24 \
+\
+
+\f1\fs28   Berechnung f\'fcr den gesamten ausgew\'e4hlten Kalendermonat:
+\f0\fs24 \
+\
+
+\f1\fs28   Montag bis Freitag abz\'fcglich gesetzlicher Feiertage des
+\f0\fs24 \
+\
+
+\f1\fs28   Bundeslandes. Der Z\'e4hler l\'e4uft ab START als fortlaufende
+\f0\fs24 \
+\
+
+\f1\fs28   Arbeitszeit-Simulation und z\'e4hlt die verstrichene Zeit
+\f0\fs24 \
+\
+
+\f1\fs28   seit dem Start.
+\f0\fs24 \
+\
+
+\f1\fs28   Bei Bayern h\'e4ngt Mari\'e4 Himmelfahrt zus\'e4tzlich von der
+\f0\fs24 \
+\
+
+\f1\fs28   Gemeinde ab. In Sachsen gilt Fronleichnam nur in
+\f0\fs24 \
+\
+
+\f1\fs28   bestimmten Gemeinden.
+\f0\fs24 \
+\
+
+\f1\fs28 </p>
+\f0\fs24 \
+\
+
+\f1\fs28 </main>
+\f0\fs24 \
+\
+
+\f1\fs28 <script>
+\f0\fs24 \
+\
+
+\f1\fs28 (() => \{
+\f0\fs24 \
+\
+
+\f1\fs28 const $ = id => document.getElementById(id);
+\f0\fs24 \
+\
+
+\f1\fs28 const stateEl = $('state');
+\f0\fs24 \
+\
+
+\f1\fs28 const salaryEl = $('salary');
+\f0\fs24 \
+\
+
+\f1\fs28 const hoursEl = $('hours');
+\f0\fs24 \
+\
+
+\f1\fs28 const startBtn = $('start');
+\f0\fs24 \
+\
+
+\f1\fs28 const resetBtn = $('reset');
+\f0\fs24 \
+\
+
+\f1\fs28 let running = false;
+\f0\fs24 \
+\
+
+\f1\fs28 let startedAt = 0;
+\f0\fs24 \
+\
+
+\f1\fs28 let accumulatedMs = 0;
+\f0\fs24 \
+\
+
+\f1\fs28 let raf = null;
+\f0\fs24 \
+\
+
+\f1\fs28 let monthKey = '';
+\f0\fs24 \
+\
+
+\f1\fs28 // Berechnung des Ostersonntags
+\f0\fs24 \
+\
+
+\f1\fs28 function easterSunday(year) \{
+\f0\fs24 \
+\
+
+\f1\fs28   const a = year % 19;
+\f0\fs24 \
+\
+
+\f1\fs28   const b = Math.floor(year / 100);
+\f0\fs24 \
+\
+
+\f1\fs28   const c = year % 100;
+\f0\fs24 \
+\
+
+\f1\fs28   const d = Math.floor(b / 4);
+\f0\fs24 \
+\
+
+\f1\fs28   const e = b % 4;
+\f0\fs24 \
+\
+
+\f1\fs28   const f = Math.floor((b + 8) / 25);
+\f0\fs24 \
+\
+
+\f1\fs28   const g = Math.floor((b - f + 1) / 3);
+\f0\fs24 \
+\
+
+\f1\fs28   const h = (19*a+b-d-g+15) % 30;
+\f0\fs24 \
+\
+
+\f1\fs28   const i = Math.floor(c / 4);
+\f0\fs24 \
+\
+
+\f1\fs28   const k = c % 4;
+\f0\fs24 \
+\
+
+\f1\fs28   const l = (32+2*e+2*i-h-k) % 7;
+\f0\fs24 \
+\
+
+\f1\fs28   const m = Math.floor((a+11*h+22*l)/451);
+\f0\fs24 \
+\
+
+\f1\fs28   const month = Math.floor(
+\f0\fs24 \
+\
+
+\f1\fs28     (h+l-7*m+114)/31
+\f0\fs24 \
+\
+
+\f1\fs28   );
+\f0\fs24 \
+\
+
+\f1\fs28   const day = ((h+l-7*m+114)%31)+1;
+\f0\fs24 \
+\
+
+\f1\fs28   return new Date(year, month-1, day);
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 function dateKey(d) \{
+\f0\fs24 \
+\
+
+\f1\fs28   return `$\{d.getFullYear()\}-$\{String(d.getMonth()+1).padStart(2,'0')\}-$\{String(d.getDate()).padStart(2,'0')\}`;
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 function addDays(date, n) \{
+\f0\fs24 \
+\
+
+\f1\fs28   const d = new Date(date);
+\f0\fs24 \
+\
+
+\f1\fs28   d.setDate(d.getDate()+n);
+\f0\fs24 \
+\
+
+\f1\fs28   return d;
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 // Gesetzliche Feiertage
+\f0\fs24 \
+\
+
+\f1\fs28 function holidays(year, state) \{
+\f0\fs24 \
+\
+
+\f1\fs28   const easter = easterSunday(year);
+\f0\fs24 \
+\
+
+\f1\fs28   const map = new Map();
+\f0\fs24 \
+\
+
+\f1\fs28   const add = (date, name) =>
+\f0\fs24 \
+\
+
+\f1\fs28     map.set(dateKey(date), name);
+\f0\fs24 \
+\
+
+\f1\fs28   const fixed = (m,d,name) =>
+\f0\fs24 \
+\
+
+\f1\fs28     add(new Date(year,m-1,d),name);
+\f0\fs24 \
+\
+
+\f1\fs28   // Bundesweite Feiertage
+\f0\fs24 \
+\
+
+\f1\fs28   fixed(1,1,'Neujahr');
+\f0\fs24 \
+\
+
+\f1\fs28   add(addDays(easter,-2),'Karfreitag');
+\f0\fs24 \
+\
+
+\f1\fs28   add(addDays(easter,1),'Ostermontag');
+\f0\fs24 \
+\
+
+\f1\fs28   fixed(5,1,'Tag der Arbeit');
+\f0\fs24 \
+\
+
+\f1\fs28   add(addDays(easter,39),'Christi Himmelfahrt');
+\f0\fs24 \
+\
+
+\f1\fs28   add(addDays(easter,50),'Pfingstmontag');
+\f0\fs24 \
+\
+
+\f1\fs28   fixed(10,3,'Tag der Deutschen Einheit');
+\f0\fs24 \
+\
+
+\f1\fs28   fixed(12,25,'1. Weihnachtstag');
+\f0\fs24 \
+\
+
+\f1\fs28   fixed(12,26,'2. Weihnachtstag');
+\f0\fs24 \
+\
+
+\f1\fs28   // Heilige Drei K\'f6nige
+\f0\fs24 \
+\
+
+\f1\fs28   if (['BW','BY','ST'].includes(state)) \{
+\f0\fs24 \
+\
+
+\f1\fs28     fixed(1,6,'Heilige Drei K\'f6nige');
+\f0\fs24 \
+\
+
+\f1\fs28   \}
+\f0\fs24 \
+\
+
+\f1\fs28   // Internationaler Frauentag
+\f0\fs24 \
+\
+
+\f1\fs28   if (['BE','MV'].includes(state)) \{
+\f0\fs24 \
+\
+
+\f1\fs28     fixed(3,8,'Internationaler Frauentag');
+\f0\fs24 \
+\
+
+\f1\fs28   \}
+\f0\fs24 \
+\
+
+\f1\fs28   // Reformationstag
+\f0\fs24 \
+\
+
+\f1\fs28   if (['BB','MV','SN','ST','TH','HB','HH','NI','SH'].includes(state)) \{
+\f0\fs24 \
+\
+
+\f1\fs28     fixed(10,31,'Reformationstag');
+\f0\fs24 \
+\
+
+\f1\fs28   \}
+\f0\fs24 \
+\
+
+\f1\fs28   // Fronleichnam
+\f0\fs24 \
+\
+
+\f1\fs28   if (['BW','BY','HE','NW','RP','SL'].includes(state)) \{
+\f0\fs24 \
+\
+
+\f1\fs28     add(addDays(easter,60),'Fronleichnam');
+\f0\fs24 \
+\
+
+\f1\fs28   \}
+\f0\fs24 \
+\
+
+\f1\fs28   // Allerheiligen
+\f0\fs24 \
+\
+
+\f1\fs28   if (['BW','BY','NW','RP','SL'].includes(state)) \{
+\f0\fs24 \
+\
+
+\f1\fs28     fixed(11,1,'Allerheiligen');
+\f0\fs24 \
+\
+
+\f1\fs28   \}
+\f0\fs24 \
+\
+
+\f1\fs28   // Bu\'df- und Bettag in Sachsen
+\f0\fs24 \
+\
+
+\f1\fs28   if (state === 'SN') \{
+\f0\fs24 \
+\
+
+\f1\fs28     const d = new Date(year,10,22);
+\f0\fs24 \
+\
+
+\f1\fs28     while (d.getDay() !== 3) \{
+\f0\fs24 \
+\
+
+\f1\fs28       d.setDate(d.getDate()-1);
+\f0\fs24 \
+\
+
+\f1\fs28     \}
+\f0\fs24 \
+\
+
+\f1\fs28     add(d,'Bu\'df- und Bettag');
+\f0\fs24 \
+\
+
+\f1\fs28   \}
+\f0\fs24 \
+\
+
+\f1\fs28   // Weltkindertag in Th\'fcringen
+\f0\fs24 \
+\
+
+\f1\fs28   if (state === 'TH') \{
+\f0\fs24 \
+\
+
+\f1\fs28     fixed(9,20,'Weltkindertag');
+\f0\fs24 \
+\
+
+\f1\fs28   \}
+\f0\fs24 \
+\
+
+\f1\fs28   // Mari\'e4 Himmelfahrt
+\f0\fs24 \
+\
+
+\f1\fs28   if (state === 'SL') \{
+\f0\fs24 \
+\
+
+\f1\fs28     fixed(8,15,'Mari\'e4 Himmelfahrt');
+\f0\fs24 \
+\
+
+\f1\fs28   \}
+\f0\fs24 \
+\
+
+\f1\fs28   if (state === 'BY') \{
+\f0\fs24 \
+\
+
+\f1\fs28     fixed(8,15,'Mari\'e4 Himmelfahrt');
+\f0\fs24 \
+\
+
+\f1\fs28   \}
+\f0\fs24 \
+\
+
+\f1\fs28   return map;
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 // Arbeitstage des Monats berechnen
+\f0\fs24 \
+\
+
+\f1\fs28 function countWorkdays(year, month, state) \{
+\f0\fs24 \
+\
+
+\f1\fs28   const holidayMap = holidays(year,state);
+\f0\fs24 \
+\
+
+\f1\fs28   const days = new Date(
+\f0\fs24 \
+\
+
+\f1\fs28     year,month+1,0
+\f0\fs24 \
+\
+
+\f1\fs28   ).getDate();
+\f0\fs24 \
+\
+
+\f1\fs28   let count = 0;
+\f0\fs24 \
+\
+
+\f1\fs28   for (let day=1; day<=days; day++) \{
+\f0\fs24 \
+\
+
+\f1\fs28     const d = new Date(year,month,day);
+\f0\fs24 \
+\
+
+\f1\fs28     const weekday = d.getDay();
+\f0\fs24 \
+\
+
+\f1\fs28     if (
+\f0\fs24 \
+\
+
+\f1\fs28       weekday !== 0 &&
+\f0\fs24 \
+\
+
+\f1\fs28       weekday !== 6 &&
+\f0\fs24 \
+\
+
+\f1\fs28       !holidayMap.has(dateKey(d))
+\f0\fs24 \
+\
+
+\f1\fs28     ) \{
+\f0\fs24 \
+\
+
+\f1\fs28       count++;
+\f0\fs24 \
+\
+
+\f1\fs28     \}
+\f0\fs24 \
+\
+
+\f1\fs28   \}
+\f0\fs24 \
+\
+
+\f1\fs28   return count;
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 // Euroformat
+\f0\fs24 \
+\
+
+\f1\fs28 function money(value) \{
+\f0\fs24 \
+\
+
+\f1\fs28   return new Intl.NumberFormat(
+\f0\fs24 \
+\
+
+\f1\fs28     'de-DE',
+\f0\fs24 \
+\
+
+\f1\fs28     \{
+\f0\fs24 \
+\
+
+\f1\fs28       style:'currency',
+\f0\fs24 \
+\
+
+\f1\fs28       currency:'EUR'
+\f0\fs24 \
+\
+
+\f1\fs28     \}
+\f0\fs24 \
+\
+
+\f1\fs28   ).format(value);
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 // Berechnungsgrundlagen
+\f0\fs24 \
+\
+
+\f1\fs28 function getConfig() \{
+\f0\fs24 \
+\
+
+\f1\fs28   const salary = Number(
+\f0\fs24 \
+\
+
+\f1\fs28     String(salaryEl.value).replace(',','.')
+\f0\fs24 \
+\
+
+\f1\fs28   );
+\f0\fs24 \
+\
+
+\f1\fs28   const hours = Number(hoursEl.value);
+\f0\fs24 \
+\
+
+\f1\fs28   const now = new Date();
+\f0\fs24 \
+\
+
+\f1\fs28   const days = countWorkdays(
+\f0\fs24 \
+\
+
+\f1\fs28     now.getFullYear(),
+\f0\fs24 \
+\
+
+\f1\fs28     now.getMonth(),
+\f0\fs24 \
+\
+
+\f1\fs28     stateEl.value
+\f0\fs24 \
+\
+
+\f1\fs28   );
+\f0\fs24 \
+\
+
+\f1\fs28   return \{
+\f0\fs24 \
+\
+
+\f1\fs28     salary,
+\f0\fs24 \
+\
+
+\f1\fs28     hours,
+\f0\fs24 \
+\
+
+\f1\fs28     days,
+\f0\fs24 \
+\
+
+\f1\fs28     monthlySeconds:
+\f0\fs24 \
+\
+
+\f1\fs28       days * hours * 3600,
+\f0\fs24 \
+\
+
+\f1\fs28     valid:
+\f0\fs24 \
+\
+
+\f1\fs28       Number.isFinite(salary) &&
+\f0\fs24 \
+\
+
+\f1\fs28       salary > 0 &&
+\f0\fs24 \
+\
+
+\f1\fs28       days > 0 &&
+\f0\fs24 \
+\
+
+\f1\fs28       hours > 0
+\f0\fs24 \
+\
+
+\f1\fs28   \};
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 // Statistiken anzeigen
+\f0\fs24 \
+\
+
+\f1\fs28 function renderStats() \{
+\f0\fs24 \
+\
+
+\f1\fs28   const now = new Date();
+\f0\fs24 \
+\
+
+\f1\fs28   const key =
+\f0\fs24 \
+\
+
+\f1\fs28     `$\{now.getFullYear()\}-$\{now.getMonth()\}`;
+\f0\fs24 \
+\
+
+\f1\fs28   if (key !== monthKey) \{
+\f0\fs24 \
+\
+
+\f1\fs28     monthKey = key;
+\f0\fs24 \
+\
+
+\f1\fs28     resetTimer();
+\f0\fs24 \
+\
+
+\f1\fs28   \}
+\f0\fs24 \
+\
+
+\f1\fs28   $('monthLabel').textContent =
+\f0\fs24 \
+\
+
+\f1\fs28     new Intl.DateTimeFormat(
+\f0\fs24 \
+\
+
+\f1\fs28       'de-DE',
+\f0\fs24 \
+\
+
+\f1\fs28       \{
+\f0\fs24 \
+\
+
+\f1\fs28         month:'long',
+\f0\fs24 \
+\
+
+\f1\fs28         year:'numeric'
+\f0\fs24 \
+\
+
+\f1\fs28       \}
+\f0\fs24 \
+\
+
+\f1\fs28     ).format(now);
+\f0\fs24 \
+\
+
+\f1\fs28   const c = getConfig();
+\f0\fs24 \
+\
+
+\f1\fs28   $('workdays').textContent =
+\f0\fs24 \
+\
+
+\f1\fs28     String(c.days);
+\f0\fs24 \
+\
+
+\f1\fs28   $('monthlyHours').textContent =
+\f0\fs24 \
+\
+
+\f1\fs28     `$\{(c.days*c.hours).toLocaleString('de-DE')\} Std.`;
+\f0\fs24 \
+\
+
+\f1\fs28   $('hourly').textContent =
+\f0\fs24 \
+\
+
+\f1\fs28     c.valid
+\f0\fs24 \
+\
+
+\f1\fs28       ? money(c.salary/(c.days*c.hours))
+\f0\fs24 \
+\
+
+\f1\fs28       : '\'96';
+\f0\fs24 \
+\
+
+\f1\fs28   const secondsPerCent =
+\f0\fs24 \
+\
+
+\f1\fs28     c.valid
+\f0\fs24 \
+\
+
+\f1\fs28       ? (c.monthlySeconds*0.01/c.salary)
+\f0\fs24 \
+\
+
+\f1\fs28       : 0;
+\f0\fs24 \
+\
+
+\f1\fs28   $('centTime').textContent =
+\f0\fs24 \
+\
+
+\f1\fs28     c.valid
+\f0\fs24 \
+\
+
+\f1\fs28       ? formatDuration(secondsPerCent)
+\f0\fs24 \
+\
+
+\f1\fs28       : '\'96';
+\f0\fs24 \
+\
+
+\f1\fs28   $('message').textContent =
+\f0\fs24 \
+\
+
+\f1\fs28     c.valid
+\f0\fs24 \
+\
+
+\f1\fs28       ? ''
+\f0\fs24 \
+\
+
+\f1\fs28       : 'Bitte gib ein g\'fcltiges Monatsgehalt gr\'f6\'dfer als 0 \'80 ein.';
+\f0\fs24 \
+\
+
+\f1\fs28   updateDisplay();
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 // Zeitformat
+\f0\fs24 \
+\
+
+\f1\fs28 function formatDuration(seconds) \{
+\f0\fs24 \
+\
+
+\f1\fs28   if (seconds < 60) \{
+\f0\fs24 \
+\
+
+\f1\fs28     return `$\{seconds.toFixed(2).replace('.',',')\} s`;
+\f0\fs24 \
+\
+
+\f1\fs28   \}
+\f0\fs24 \
+\
+
+\f1\fs28   const mins = Math.floor(seconds/60);
+\f0\fs24 \
+\
+
+\f1\fs28   const secs = Math.round(seconds%60);
+\f0\fs24 \
+\
+
+\f1\fs28   return `$\{mins\} Min. $\{secs\} s`;
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 // Vergangene Zeit
+\f0\fs24 \
+\
+
+\f1\fs28 function elapsed() \{
+\f0\fs24 \
+\
+
+\f1\fs28   return accumulatedMs +
+\f0\fs24 \
+\
+
+\f1\fs28     (running ? performance.now()-startedAt : 0);
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 // Hauptanzeige aktualisieren
+\f0\fs24 \
+\
+
+\f1\fs28 function updateDisplay() \{
+\f0\fs24 \
+\
+
+\f1\fs28   const c = getConfig();
+\f0\fs24 \
+\
+
+\f1\fs28   const earned = c.valid
+\f0\fs24 \
+\
+
+\f1\fs28     ? (elapsed()/1000) *
+\f0\fs24 \
+\
+
+\f1\fs28       (c.salary/c.monthlySeconds)
+\f0\fs24 \
+\
+
+\f1\fs28     : 0;
+\f0\fs24 \
+\
+
+\f1\fs28   // Anzeige steigt centgenau
+\f0\fs24 \
+\
+
+\f1\fs28   $('amount').textContent =
+\f0\fs24 \
+\
+
+\f1\fs28     money(Math.floor(earned*100+1e-8)/100);
+\f0\fs24 \
+\
+
+\f1\fs28   $('rate').textContent =
+\f0\fs24 \
+\
+
+\f1\fs28     c.valid
+\f0\fs24 \
+\
+
+\f1\fs28       ? `$\{money(c.salary/c.monthlySeconds)\} pro Sekunde \'b7 $\{running?'Z\'e4hler l\'e4uft':'Z\'e4hler pausiert'\}`
+\f0\fs24 \
+\
+
+\f1\fs28       : 'Bitte Gehalt eingeben';
+\f0\fs24 \
+\
+
+\f1\fs28   startBtn.textContent =
+\f0\fs24 \
+\
+
+\f1\fs28     running ? '\uc0\u8545  PAUSE' : '\u9654  START';
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 // Animation
+\f0\fs24 \
+\
+
+\f1\fs28 function tick() \{
+\f0\fs24 \
+\
+
+\f1\fs28   updateDisplay();
+\f0\fs24 \
+\
+
+\f1\fs28   if (running) \{
+\f0\fs24 \
+\
+
+\f1\fs28     raf = requestAnimationFrame(tick);
+\f0\fs24 \
+\
+
+\f1\fs28   \}
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 // Zur\'fccksetzen
+\f0\fs24 \
+\
+
+\f1\fs28 function resetTimer() \{
+\f0\fs24 \
+\
+
+\f1\fs28   running = false;
+\f0\fs24 \
+\
+
+\f1\fs28   accumulatedMs = 0;
+\f0\fs24 \
+\
+
+\f1\fs28   startedAt = 0;
+\f0\fs24 \
+\
+
+\f1\fs28   if (raf) \{
+\f0\fs24 \
+\
+
+\f1\fs28     cancelAnimationFrame(raf);
+\f0\fs24 \
+\
+
+\f1\fs28   \}
+\f0\fs24 \
+\
+
+\f1\fs28   raf = null;
+\f0\fs24 \
+\
+
+\f1\fs28   updateDisplay();
+\f0\fs24 \
+\
+
+\f1\fs28 \}
+\f0\fs24 \
+\
+
+\f1\fs28 // START und PAUSE
+\f0\fs24 \
+\
+
+\f1\fs28 startBtn.addEventListener('click',()=>\{
+\f0\fs24 \
+\
+
+\f1\fs28   const c = getConfig();
+\f0\fs24 \
+\
+
+\f1\fs28   if (!c.valid) \{
+\f0\fs24 \
+\
+
+\f1\fs28     renderStats();
+\f0\fs24 \
+\
+
+\f1\fs28     salaryEl.focus();
+\f0\fs24 \
+\
+
+\f1\fs28     return;
+\f0\fs24 \
+\
+
+\f1\fs28   \}
+\f0\fs24 \
+\
+
+\f1\fs28   if (running) \{
+\f0\fs24 \
+\
+
+\f1\fs28     accumulatedMs = elapsed();
+\f0\fs24 \
+\
+
+\f1\fs28     running = false;
+\f0\fs24 \
+\
+
+\f1\fs28     if (raf) \{
+\f0\fs24 \
+\
+
+\f1\fs28       cancelAnimationFrame(raf);
+\f0\fs24 \
+\
+
+\f1\fs28     \}
+\f0\fs24 \
+\
+
+\f1\fs28     raf = null;
+\f0\fs24 \
+\
+
+\f1\fs28     updateDisplay();
+\f0\fs24 \
+\
+
+\f1\fs28   \} else \{
+\f0\fs24 \
+\
+
+\f1\fs28     running = true;
+\f0\fs24 \
+\
+
+\f1\fs28     startedAt = performance.now();
+\f0\fs24 \
+\
+
+\f1\fs28     tick();
+\f0\fs24 \
+\
+
+\f1\fs28   \}
+\f0\fs24 \
+\
+
+\f1\fs28 \});
+\f0\fs24 \
+\
+
+\f1\fs28 // Zur\'fccksetzen
+\f0\fs24 \
+\
+
+\f1\fs28 resetBtn.addEventListener(
+\f0\fs24 \
+\
+
+\f1\fs28   'click',
+\f0\fs24 \
+\
+
+\f1\fs28   resetTimer
+\f0\fs24 \
+\
+
+\f1\fs28 );
+\f0\fs24 \
+\
+
+\f1\fs28 // Einstellungen aktualisieren
+\f0\fs24 \
+\
+
+\f1\fs28 [salaryEl,stateEl,hoursEl].forEach(el => \{
+\f0\fs24 \
+\
+
+\f1\fs28   el.addEventListener(
+\f0\fs24 \
+\
+
+\f1\fs28     'input',
+\f0\fs24 \
+\
+
+\f1\fs28     renderStats
+\f0\fs24 \
+\
+
+\f1\fs28   );
+\f0\fs24 \
+\
+
+\f1\fs28 \});
+\f0\fs24 \
+\
+
+\f1\fs28 // Initialisierung
+\f0\fs24 \
+\
+
+\f1\fs28 renderStats();
+\f0\fs24 \
+\
+
+\f1\fs28 // Monat regelm\'e4\'dfig \'fcberpr\'fcfen
+\f0\fs24 \
+\
+
+\f1\fs28 setInterval(renderStats,60000);
+\f0\fs24 \
+\
+
+\f1\fs28 \})();
+\f0\fs24 \
+\
+
+\f1\fs28 </script>
+\f0\fs24 \
+\
+
+\f1\fs28 </body>
+\f0\fs24 \
+\
+
+\f1\fs28 </html>}
